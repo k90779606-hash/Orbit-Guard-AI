@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracking — OrbitGuard AI</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="tracking">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">OBJECT REGISTRY</span>
+            <h1>Space Object Tracking</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-chip" id="trackingCount">—</span>
+          <button type="button" class="icon-button" id="refreshGlobal" title="Refresh catalog" aria-label="Refresh catalog">↻</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div id="trackingBanner" class="banner hidden" role="alert"></div>
+
+        <section class="panel">
+          <form id="trackingSearchForm" novalidate>
+            <div class="search-row">
+              <div class="field-group">
+                <input id="objectSearch" class="input" type="search" maxlength="65" placeholder="Search by satellite name or NORAD catalog ID (e.g. ISS or 25544)">
+                <span class="field-error" id="searchError"></span>
+              </div>
+              <button class="button primary" id="searchBtn" type="submit">Search</button>
+              <button class="button ghost" id="clearSearchBtn" type="button">Clear</button>
+            </div>
+          </form>
+          <div id="searchResults" class="object-grid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

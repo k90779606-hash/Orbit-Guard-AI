@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collision Risk — OrbitGuard AI</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="risk-gauge.js?v=3" defer></script>
+  <script src="app.js?v=8" defer></script>
+</head>
+<body data-page="collision">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">CONJUNCTION ASSESSMENT</span>
+            <h1>Collision Risk Analysis</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <b class="mode-chip">SGP4 · ESTIMATE ONLY</b>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div id="collisionBanner" class="banner hidden" role="alert"></div>
+
+        <section class="panel analysis-form">
+          <div class="panel-head">
+            <div>
+              <span>PAIRWISE PROPAGATION</span>
+              <h2>Compare Two Orbital Objects</h2>
+            </div>
+          </div>
+          <form id="collisionForm" novalidate>
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="objectA">Object A (Primary)</label>
+                <select id="objectA" class="input" required>
+                  <option value="">Select object...</option>
+                </select>
+                <span class="field-error" id="objectAError"></span>
+              </div>
+              <span class="versus" aria-hidden="true">VS</span>
+              <div class="field-group">
+                <label for="objectB">Object B (Secondary)</label>
+                <select id="objectB" class="input" required>
+                  <option value="">Select object...</option>
+                </select>
+                <span class="field-error" id="objectBError"></span>
+              </div>
+            </div>
+            <div class="actions" style="margin-top:16px">
+              <button class="button primary" id="analyzeBtn" type="submit">Analyze Collision Risk</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="analysisResult" class="panel result-panel">
+          <div class="empty">Select two different objects from the live catalog and run analysis to visualize closest approach and risk.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span>AUDIT LOG</span>
+              <h2>Recent Collision Analyses</h2>
+            </div>
+            <div class="inline-controls">
+              <button type="button" class="button ghost small" id="refreshHistoryBtn">↻ Refresh</button>
+              <button type="button" class="button danger small" id="clearHistoryBtn">Clear History</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Object Pair</th>
+                  <th>Closest Approach</th>
+                  <th>Relative Velocity</th>
+                  <th>Risk Class</th>
+                  <th>Status</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="collisionHistory">
+                <tr><td colspan="6" class="empty">Loading analysis history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+

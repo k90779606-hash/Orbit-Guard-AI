@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics — OrbitGuard AI</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js?v=9" defer></script>
+</head>
+<body data-page="analytics">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">REPORTING</span>
+            <h1>Analytics &amp; Reports</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="button ghost small" id="csvBtn">Export CSV</button>
+          <button type="button" class="button primary small" id="pdfBtn">Print PDF</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div id="analyticsBanner" class="banner hidden" role="alert"></div>
+
+        <section class="kpi-grid" id="analyticsSummary"></section>
+
+        <section class="analytics-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <span>CATALOG</span>
+                <h2>Object Distribution</h2>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="analyticsDistribution"></canvas>
+            </div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <span>ALERTS</span>
+                <h2>Collision Risk Breakdown</h2>
+              </div>
+              <div class="inline-controls">
+                <button type="button" class="button ghost small" id="refreshAnalyticsAlertsBtn">↻ Refresh</button>
+                <button type="button" class="button danger small" id="clearAnalyticsAlertsBtn">Clear History</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="analyticsRisk"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <span>ORBITAL GEOMETRY</span>
+              <h2>Inclination Distribution (Degrees)</h2>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="analyticsInclination"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

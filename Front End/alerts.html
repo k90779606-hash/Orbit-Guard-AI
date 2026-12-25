@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerts — OrbitGuard AI</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js?v=9" defer></script>
+</head>
+<body data-page="alerts">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">WARNING CENTER</span>
+            <h1>Collision Alerts</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-chip" id="alertCount">—</span>
+          <div class="filter-pills" role="group" aria-label="Filter alerts by risk">
+            <button type="button" class="filter active" data-risk="">ALL</button>
+            <button type="button" class="filter" data-risk="low">LOW</button>
+            <button type="button" class="filter" data-risk="medium">MEDIUM</button>
+            <button type="button" class="filter" data-risk="high">HIGH</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div id="alertsBanner" class="banner hidden" role="alert"></div>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span>ALERT LOG</span>
+              <h2>Recent Collision Alerts</h2>
+            </div>
+            <div class="inline-controls">
+              <button type="button" class="button ghost small" id="refreshAlertsBtn">↻ Refresh</button>
+              <button type="button" class="button danger small" id="clearAlertsBtn">Clear History</button>
+            </div>
+          </div>
+          <div id="alertList" class="alert-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

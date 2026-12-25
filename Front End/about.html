@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — OrbitGuard AI</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="about">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">SYSTEM OVERVIEW</span>
+            <h1>About OrbitGuard AI</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section>
+          <article class="panel" style="max-width: 680px;">
+            <span class="eyebrow">CONTACT</span>
+            <h2>Send a Message</h2>
+            <div id="contactBanner" class="banner hidden" role="status"></div>
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="field-group">
+                <label for="contactName">Name</label>
+                <input id="contactName" name="name" class="input" type="text" placeholder="Your full name" required>
+                <span class="field-error" id="nameError"></span>
+              </div>
+              <div class="field-group">
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" name="email" class="input" type="email" placeholder="you@example.com" required>
+                <span class="field-error" id="emailError"></span>
+              </div>
+              <div class="field-group">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" name="message" class="input" maxlength="1000" placeholder="Share feedback, bug reports, or questions..." required></textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span class="field-error" id="messageError"></span>
+                  <span class="char-count" id="msgCharCount">0 / 1000</span>
+                </div>
+              </div>
+              <button class="button primary" type="submit">Submit Message</button>
+            </form>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

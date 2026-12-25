@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — OrbitGuard AI</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">MISSION CONTROL</span>
+            <h1>Orbital Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="inline-controls">
+            <select id="celestrakGroup" class="input" aria-label="CelesTrak data group">
+              <option value="active">Active Satellites</option>
+              <option value="stations">Space Stations</option>
+              <option value="visual">Brightest (Visual)</option>
+              <option value="starlink">Starlink</option>
+              <option value="weather">Weather</option>
+              <option value="iridium-33-debris">Iridium-33 Debris</option>
+              <option value="cosmos-2251-debris">Cosmos-2251 Debris</option>
+              <option value="cosmos-1408-debris">Cosmos-1408 Debris</option>
+              <option value="fengyun-1c-debris">Fengyun-1C Debris</option>
+            </select>
+            <button type="button" class="button primary small" id="ingestBtn">Refresh CelesTrak</button>
+          </div>
+          <button type="button" class="icon-button" id="refreshGlobal" title="Refresh data" aria-label="Refresh data">↻</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div id="alertBanner" class="banner hidden" role="alert"></div>
+
+        <section class="kpi-grid" id="kpis" aria-label="Key orbital metrics"></section>
+
+        <section class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <span>CATALOG BREAKDOWN</span>
+                <h2>Object Distribution</h2>
+              </div>
+              <b id="dataMode" class="mode-chip muted">LOADING</b>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="distributionChart" aria-label="Object distribution chart"></canvas>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <span>OPERATIONS</span>
+                <h2>System Status</h2>
+              </div>
+            </div>
+            <div id="statusPanel" class="status-list"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span>LIVE CATALOG</span>
+              <h2>Recent Space Objects</h2>
+            </div>
+            <a class="button ghost small" href="/tracking.html">View All Objects</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Object</th>
+                  <th>NORAD ID</th>
+                  <th>Type</th>
+                  <th>Inclination</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="recentObjects"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

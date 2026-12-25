@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Earth — OrbitGuard AI</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160/build/three.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="visualization">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">GEOSPATIAL VIEW</span>
+            <h1>3D Earth Visualization</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <b class="mode-chip muted" id="earthMode">LOADING</b>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div id="earthBanner" class="banner hidden" role="alert"></div>
+
+        <section class="earth-layout">
+          <article class="panel earth-panel">
+            <canvas id="earthCanvas"></canvas>
+            <div class="earth-controls">
+              <button type="button" id="earthReset">Reset</button>
+              <button type="button" id="earthZoomIn" aria-label="Zoom in">+</button>
+              <button type="button" id="earthZoomOut" aria-label="Zoom out">−</button>
+            </div>
+          </article>
+
+          <aside class="panel object-info">
+            <span class="eyebrow">SELECTED OBJECT</span>
+            <h2 id="selectedName">No object selected</h2>
+            <div id="objectDetails" class="detail-list">
+              <p style="color:var(--muted);font-size:13px">Drag to rotate, scroll to zoom, and click any orbital marker to inspect its telemetry or run SGP4 propagation.</p>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

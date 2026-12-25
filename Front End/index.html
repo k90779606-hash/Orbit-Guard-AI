@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrbitGuard AI — Space Debris Intelligence</title>
+  <link rel="icon" type="image/png" href="Orbital Shield Earth Emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160/build/three.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar" data-nav></aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="topbar-titles">
+            <span class="eyebrow">ORBITAL INTELLIGENCE</span>
+            <h1>OrbitGuard AI</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-button" id="refreshGlobal" title="Refresh CelesTrak data" aria-label="Refresh CelesTrak data">↻</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="live-chip"><i></i> SPACE MONITORING PLATFORM</span>
+            <h2>Protecting Earth's Orbit Through <em>Intelligent</em> Space Monitoring.</h2>
+            <p>Monitor live orbital objects, propagate TEME state vectors via SGP4, analyze close approaches, and track collision risk powered directly by the OrbitGuard Flask backend and public CelesTrak TLE data.</p>
+            <div class="actions">
+              <a class="button primary" href="/dashboard.html">Open Dashboard</a>
+              <a class="button ghost" href="/collision.html">Run Risk Analysis</a>
+              <a class="button ghost" href="/visualization.html">3D Earth View</a>
+            </div>
+          </div>
+          <div class="hero-orb hero-earth-wrap" id="heroOrb" aria-label="Interactive 3D Earth visualization">
+            <canvas id="heroEarthCanvas"></canvas>
+          </div>
+        </section>
+
+        <section class="feature-grid">
+          <article>
+            <span>01 · CATALOG</span>
+            <h3>Live Object Tracking</h3>
+            <p>Search and monitor TLE-backed satellites and debris from CelesTrak via the Python API.</p>
+          </article>
+          <article>
+            <span>02 · PROPAGATION</span>
+            <h3>SGP4 State Vectors</h3>
+            <p>Compute real-time TEME position, velocity, and orbital speed on demand from the backend.</p>
+          </article>
+          <article>
+            <span>03 · SAFETY</span>
+            <h3>Conjunction Risk Analysis</h3>
+            <p>Evaluate 24-hour closest approaches, visualize risk levels, and log alerts automatically.</p>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
